@@ -236,7 +236,7 @@ const Hero = () => {
                 whileHover={{ scale: 1.02 }}
               >
                 <img
-                  src="https://postimg.cc/tssbSS4z"
+                  src="https://i.imgur.com/eUSnkDg.png"
                   alt="Featured Sneaker"
                   className="w-full h-full object-contain filter drop-shadow-[0_25px_40px_rgba(57,255,20,0.2)] md:drop-shadow-[0_40px_60px_rgba(57,255,20,0.25)]"
                 />
