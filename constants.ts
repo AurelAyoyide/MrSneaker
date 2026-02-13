@@ -19,7 +19,7 @@ export const SNEAKERS: Sneaker[] = [
     brand: 'New Balance',
     name: '2002R "Protection Pack" Rain Cloud',
     price: 190,
-    image: 'https://images.unsplash.com/photo-1626245917061-0e10464b5687?q=80&w=1000&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000&auto=format&fit=crop',
     category: 'Lifestyle',
     sizes: ['40', '41', '42', '43', '44', '45'],
     stockStatus: 'Limited',

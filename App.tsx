@@ -29,7 +29,7 @@ const Navbar: React.FC<{ onCartOpen: () => void, cartCount: number }> = ({ onCar
       animate={{ opacity: 1, x: 0 }}
       className="flex items-center gap-2"
     >
-      <span className="font-['Bebas_Neue'] text-3xl md:text-4xl tracking-tighter text-white mix-blend-difference">THE DROP</span>
+      <span className="font-['Bebas_Neue'] text-3xl md:text-4xl tracking-tighter text-white mix-blend-difference">Mr Sneakers</span>
     </motion.div>
     <div className="flex items-center gap-6 md:gap-12">
       <motion.div 
@@ -38,9 +38,9 @@ const Navbar: React.FC<{ onCartOpen: () => void, cartCount: number }> = ({ onCar
         transition={{ delay: 0.2 }}
         className="hidden md:flex gap-8 font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.3em]"
       >
-        <a href="#collection" className="hover:text-[#39FF14] transition-colors mix-blend-difference">Archives</a>
-        <a href="#about" className="hover:text-[#39FF14] transition-colors mix-blend-difference">Culture</a>
-        <a href="#contact" className="hover:text-[#39FF14] transition-colors mix-blend-difference">Connect</a>
+        <a href="#collection" className="hover:text-[#39FF14] transition-colors mix-blend-difference">Collection</a>
+        <a href="#about" className="hover:text-[#39FF14] transition-colors mix-blend-difference">À Propos</a>
+        <a href="#contact" className="hover:text-[#39FF14] transition-colors mix-blend-difference">Contact</a>
       </motion.div>
       <motion.button 
         initial={{ opacity: 0, scale: 0.8 }}
@@ -61,140 +61,219 @@ const Navbar: React.FC<{ onCartOpen: () => void, cartCount: number }> = ({ onCar
 );
 
 const Hero = () => {
-  const containerRef = useRef(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [time, setTime] = useState(new Date().toLocaleTimeString());
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const timer = setInterval(() => setTime(new Date().toLocaleTimeString()), 1000);
     const handleMouseMove = (e: MouseEvent) => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
       setMousePos({
-        x: (e.clientX / window.innerWidth - 0.5) * 40,
-        y: (e.clientY / window.innerHeight - 0.5) * 40,
+        x: (e.clientX - rect.left) / rect.width,
+        y: (e.clientY - rect.top) / rect.height,
       });
     };
+
     window.addEventListener('mousemove', handleMouseMove);
-    return () => {
-      clearInterval(timer);
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
+    return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
   return (
-    <section ref={containerRef} className="relative h-screen flex items-center justify-center overflow-hidden bg-[#0B0B0E]">
-      {/* Background Kinetic Typography */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none opacity-10">
-        {/* Merged duplicate style attributes into one to fix JSX element error */}
-        <motion.h1 
-          style={{ 
-            x: mousePos.x * -1.5, 
-            y: mousePos.y * -1.5,
-            WebkitTextStroke: '1px rgba(255,255,255,0.2)' 
+    <section 
+      ref={containerRef}
+      className="relative w-full min-h-[calc(100vh-80px)] md:min-h-screen overflow-hidden bg-[#0B0B0E] flex items-center justify-center"
+    >
+      {/* Animated Background Grid */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_24%,rgba(57,255,20,.05)_25%,rgba(57,255,20,.05)_26%,transparent_27%,transparent_74%,rgba(57,255,20,.05)_75%,rgba(57,255,20,.05)_76%,transparent_77%,transparent),linear-gradient(0deg,transparent_24%,rgba(57,255,20,.05)_25%,rgba(57,255,20,.05)_26%,transparent_27%,transparent_74%,rgba(57,255,20,.05)_75%,rgba(57,255,20,.05)_76%,transparent_77%,transparent)] bg-[length:50px_50px]" />
+        
+        {/* Radial gradient follows cursor */}
+        <motion.div
+          className="absolute inset-0 pointer-events-none hidden md:block"
+          style={{
+            background: `radial-gradient(circle at ${mousePos.x * 100}% ${mousePos.y * 100}%, rgba(57, 255, 20, 0.15) 0%, transparent 50%)`
           }}
-          className="font-['Bebas_Neue'] text-[40vw] leading-none text-transparent border-white stroke-white stroke-1"
-        >
-          DROP
-        </motion.h1>
+        />
       </div>
 
-      {/* Side Info Bars */}
-      <div className="absolute left-6 md:left-12 bottom-12 hidden lg:block z-20">
-        <div className="flex flex-col gap-1 font-['JetBrains_Mono'] text-[10px] text-zinc-500 uppercase tracking-widest">
-          <p className="text-[#39FF14]">Status: Verified</p>
-          <p>Location: 48.8566° N, 2.3522° E</p>
-          <p>Local Time: {time}</p>
-        </div>
-      </div>
-
-      <div className="absolute right-6 md:right-12 bottom-12 hidden lg:block z-20 text-right">
-        <div className="flex flex-col gap-1 font-['JetBrains_Mono'] text-[10px] text-zinc-500 uppercase tracking-widest">
-          <p>Season: SS/24</p>
-          <p>Edition: Limited Showroom</p>
-          <p className="text-white">Scroll to explore</p>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="relative z-10 w-full max-w-7xl px-6 flex flex-col md:flex-row items-center justify-between gap-12">
-        <div className="text-left flex-1">
+      {/* Main Content Container */}
+      <div className="relative z-10 w-full max-w-6xl px-4 sm:px-6 md:px-12 py-8 sm:py-12 md:py-0">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-center">
+          
+          {/* Left Section - Text Content */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
+            className="flex flex-col justify-center order-2 md:order-1"
           >
-            <h2 className="font-['JetBrains_Mono'] text-[#39FF14] text-sm uppercase tracking-[0.6em] mb-4 flex items-center gap-3">
-              <span className="w-8 h-[1px] bg-[#39FF14]"></span> The Underground Curation
-            </h2>
-            <h1 className="font-['Bebas_Neue'] text-7xl md:text-[9rem] leading-[0.85] uppercase mb-8">
-              UNCOVER <br/>
-              <span className="text-transparent" style={{ WebkitTextStroke: '2px white' }}>STREET</span> <br/>
-              LEGENDS
-            </h1>
-            <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
-              <motion.a 
+            {/* Top Label */}
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="mb-4 md:mb-8"
+            >
+              <div className="inline-flex items-center gap-2 md:gap-3 bg-[#39FF14]/10 border border-[#39FF14]/30 backdrop-blur-md rounded-full px-3 md:px-6 py-2 md:py-3 w-fit">
+                <span className="w-2 h-2 bg-[#39FF14] rounded-full animate-pulse"></span>
+                <span className="font-['JetBrains_Mono'] text-[10px] md:text-sm text-[#39FF14] uppercase tracking-widest">Drops Limités</span>
+              </div>
+            </motion.div>
+
+            {/* Main Headline */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="mb-4 md:mb-6"
+            >
+              <h1 className="font-['Bebas_Neue'] text-3xl sm:text-4xl md:text-6xl lg:text-7xl leading-[0.95] md:leading-[0.9] uppercase tracking-tighter">
+                <span className="block text-white">Où le Hype</span>
+                <motion.span
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.3 }}
+                  className="block text-transparent bg-clip-text bg-gradient-to-r from-[#39FF14] via-[#00FF88] to-[#39FF14] py-1 md:py-2"
+                >
+                  Devient Réel
+                </motion.span>
+              </h1>
+            </motion.div>
+
+            {/* Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="text-xs sm:text-sm md:text-base text-zinc-400 leading-relaxed mb-6 md:mb-8 max-w-md"
+            >
+              Découvrez les drops de sneakers les plus recherchés au monde en une seule plateforme. Stocks limités, sorties exclusives, et la culture qui les anime.
+            </motion.p>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              className="flex flex-col sm:flex-row gap-3 md:gap-4"
+            >
+              <motion.a
                 href="#collection"
-                whileHover={{ scale: 1.05, backgroundColor: '#39FF14', color: '#000' }}
+                whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(57, 255, 20, 0.6)' }}
                 whileTap={{ scale: 0.95 }}
-                className="px-10 py-5 border border-white/20 rounded-full font-bold uppercase tracking-widest text-xs flex items-center gap-4 group"
+                className="px-6 sm:px-8 py-3 md:py-4 bg-[#39FF14] text-black font-['Bebas_Neue'] text-sm md:text-base uppercase tracking-widest rounded-lg md:rounded-xl transition-all duration-300 flex items-center justify-center gap-2 md:gap-3 group"
               >
-                ENTER SHOWROOM <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                <span>Explorer</span>
+                <ChevronRight size={16} className="md:w-5 md:h-5 group-hover:translate-x-1 transition-transform" />
               </motion.a>
-              <div className="flex -space-x-4">
-                {[1, 2, 3].map(i => (
-                  <div key={i} className="w-10 h-10 rounded-full border-2 border-[#0B0B0E] overflow-hidden bg-zinc-800">
-                    <img src={`https://i.pravatar.cc/100?img=${i+10}`} alt="user" />
-                  </div>
-                ))}
-                <div className="pl-6 flex flex-col justify-center">
-                   <p className="text-[10px] font-['JetBrains_Mono'] uppercase tracking-widest text-zinc-400">
-                     <span className="text-white font-bold">+1.2k</span> active hypes
-                   </p>
+              
+              <motion.a
+                href="#about"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="px-6 sm:px-8 py-3 md:py-4 border border-white/20 hover:border-[#39FF14]/50 text-white font-['Bebas_Neue'] text-sm md:text-base uppercase tracking-widest rounded-lg md:rounded-xl transition-all duration-300 flex items-center justify-center gap-2 md:gap-3 group backdrop-blur-sm"
+              >
+                <span>En Savoir Plus</span>
+                <ExternalLink size={16} className="md:w-5 md:h-5 group-hover:text-[#39FF14] transition-colors" />
+              </motion.a>
+            </motion.div>
+
+            {/* Social Proof */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+              className="mt-8 md:mt-12 pt-6 md:pt-8 border-t border-white/10"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-6">
+                <div className="flex -space-x-3">
+                  {[1, 2, 3, 4].map((i) => (
+                    <motion.img
+                      key={i}
+                      src={`https://i.pravatar.cc/96?img=${i + 20}`}
+                      alt="collector"
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ delay: 0.7 + i * 0.1 }}
+                      className="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-[#0B0B0E] object-cover"
+                    />
+                  ))}
+                </div>
+                <div className="flex flex-col">
+                  <p className="font-bold text-white text-xs md:text-sm">
+                    <span className="text-[#39FF14]">3,847</span> Collectionneurs
+                  </p>
+                  <p className="text-zinc-500 text-[10px] md:text-xs">cette semaine</p>
                 </div>
               </div>
-            </div>
+            </motion.div>
+          </motion.div>
+
+          {/* Right Section - Visual */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.5, rotateY: -30 }}
+            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+            transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
+            className="relative h-[320px] sm:h-[420px] md:h-[600px] flex items-center justify-center order-1 md:order-2"
+          >
+            {/* Animated Glow */}
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-br from-[#39FF14]/30 via-transparent to-[#00FF88]/20 rounded-full blur-3xl"
+              animate={{ scale: [0.8, 1.2, 0.8], opacity: [0.5, 0.8, 0.5] }}
+              transition={{ duration: 5, repeat: Infinity }}
+            />
+
+            {/* Sneaker Card */}
+            <motion.div
+              className="relative w-full h-full flex items-center justify-center px-2"
+              animate={{
+                y: [0, -10, 0],
+              }}
+              transition={{ duration: 4, repeat: Infinity }}
+            >
+              <motion.div
+                className="relative w-full h-full flex items-center justify-center"
+                whileHover={{ scale: 1.02 }}
+              >
+                <img
+                  src="/Adobe Express.png"
+                  alt="Featured Sneaker"
+                  className="w-full h-full object-contain filter drop-shadow-[0_25px_40px_rgba(57,255,20,0.2)] md:drop-shadow-[0_40px_60px_rgba(57,255,20,0.25)]"
+                />
+              </motion.div>
+            </motion.div>
+
+            {/* Info Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8 }}
+              className="absolute -bottom-2 sm:bottom-4 md:bottom-8 left-1/2 -translate-x-1/2 z-20 bg-black/80 backdrop-blur-md border border-[#39FF14]/30 rounded-lg md:rounded-xl px-4 sm:px-6 md:px-8 py-3 md:py-4 whitespace-nowrap"
+            >
+              <p className="font-['Bebas_Neue'] text-base md:text-lg text-[#39FF14] mb-0.5">AIR FORCE SHADOW</p>
+              <p className="font-['JetBrains_Mono'] text-[9px] md:text-xs text-zinc-400 uppercase tracking-widest">Releasing in 2 days</p>
+            </motion.div>
           </motion.div>
         </div>
-
-        {/* Floating Product Hero */}
-        <motion.div 
-          className="flex-1 relative"
-          initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }}
-          style={{ x: mousePos.x * 0.5, y: mousePos.y * 0.5 }}
-        >
-          <div className="relative group">
-            <div className="absolute inset-0 bg-[#39FF14]/10 blur-[120px] rounded-full animate-pulse"></div>
-            <img 
-              src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1200&auto=format&fit=crop" 
-              alt="Hero Sneaker" 
-              className="relative w-full h-auto drop-shadow-[0_35px_60px_rgba(0,0,0,0.8)] rotate-[-12deg] group-hover:rotate-0 transition-transform duration-700 pointer-events-none"
-            />
-            <div className="absolute -bottom-4 -right-4 bg-white text-black p-4 rounded-2xl flex flex-col items-center">
-               <span className="font-['Bebas_Neue'] text-3xl">DROP #001</span>
-               <span className="font-['JetBrains_Mono'] text-[9px] uppercase tracking-widest font-bold">Limited Deadstock</span>
-            </div>
-          </div>
-        </motion.div>
       </div>
 
-      {/* Visual Accents */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#39FF14]/5 to-transparent pointer-events-none"></div>
-      
       {/* Scroll Indicator */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4"
+        transition={{ delay: 1 }}
+        className="absolute bottom-4 md:bottom-8 left-1/2 -translate-x-1/2 z-20 hidden sm:flex flex-col items-center"
       >
-        <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-white/50 to-transparent relative overflow-hidden">
-          <motion.div 
-            animate={{ y: [0, 48] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-            className="absolute top-0 left-0 w-full h-4 bg-[#39FF14]"
-          />
-        </div>
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="flex flex-col items-center gap-2"
+        >
+          <p className="font-['JetBrains_Mono'] text-[9px] md:text-xs uppercase tracking-widest text-zinc-500">Scroll down</p>
+          <svg className="w-4 h-4 md:w-5 md:h-5 text-[#39FF14]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </motion.div>
       </motion.div>
     </section>
   );
@@ -231,10 +310,10 @@ const ProductCard: React.FC<{ sneaker: Sneaker, onOpen: (s: Sneaker) => void }> 
           <div>
             <p className="font-['JetBrains_Mono'] text-[10px] text-[#39FF14] mb-1">{sneaker.sku}</p>
             <button className="bg-[#39FF14] text-black px-4 py-2 rounded-full font-bold text-[10px] uppercase">
-              Quick View
+              Aperçu Rapide
             </button>
           </div>
-          <p className="font-['JetBrains_Mono'] text-lg font-bold">${sneaker.price}</p>
+          <p className="font-['JetBrains_Mono'] text-lg font-bold">{sneaker.price} CFA</p>
         </div>
       </div>
     </div>
@@ -290,7 +369,7 @@ const Modal: React.FC<{
                 </p>
                 <h2 className="font-['Bebas_Neue'] text-5xl md:text-6xl mb-2 leading-tight">{sneaker.name}</h2>
                 <div className="flex items-center gap-4">
-                   <p className="font-['JetBrains_Mono'] text-2xl font-bold">${sneaker.price}</p>
+                   <p className="font-['JetBrains_Mono'] text-lg font-bold">{sneaker.price} CFA</p>
                    <div className="px-3 py-1 bg-zinc-800 rounded-md border border-white/5">
                       <p className="font-['JetBrains_Mono'] text-[10px] text-zinc-400">SKU: {sneaker.sku}</p>
                    </div>
@@ -298,11 +377,11 @@ const Modal: React.FC<{
               </div>
 
               <p className="text-zinc-400 text-sm leading-relaxed mb-8 font-['Inter']">
-                {sneaker.description} Authentic sourcing, global standard.
+                {sneaker.description} Provenance authentique, standard mondial.
               </p>
 
               <div className="mb-8">
-                <p className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest mb-4 text-zinc-500">Select Size (EU)</p>
+                <p className="font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest mb-4 text-zinc-500">Sélectionner la Taille (EU)</p>
                 <div className="flex flex-wrap gap-2">
                   {sneaker.sizes.map(size => (
                     <button
@@ -333,7 +412,7 @@ const Modal: React.FC<{
                     ? 'bg-white text-black hover:bg-[#39FF14] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]' 
                     : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'}`}
               >
-                Add to Drop <ShoppingBag size={18} />
+                Ajouter au Panier <ShoppingBag size={18} />
               </button>
             </div>
           </motion.div>
@@ -359,12 +438,12 @@ const CartDrawer: React.FC<{
   const totalPrice = useMemo(() => items.reduce((acc, item) => acc + (item.price * item.quantity), 0), [items]);
 
   const handleWhatsApp = () => {
-    const message = `Hello THE DROP! I want to order:\n\n` + 
-      items.map(item => `- ${item.name} (Size: ${item.selectedSize}) x${item.quantity} - $${item.price}`).join('\n') + 
-      `\n\nTotal: $${totalPrice}\n\nPlease confirm availability!`;
+    const message = `Bonjour Mr Sneakers! Je veux commander:\n\n` + 
+      items.map(item => `- ${item.name} (Taille: ${item.selectedSize}) x${item.quantity} - ${item.price} CFA`).join('\n') + 
+      `\n\nTotal: ${totalPrice} CFA\n\nVeuillez confirmer la disponibilité!`;
     
     const encoded = encodeURIComponent(message);
-    window.open(`https://wa.me/1234567890?text=${encoded}`, '_blank');
+    window.open(`https://wa.me/+22953222089?text=${encoded}`, '_blank');
   };
 
   return (
@@ -387,8 +466,8 @@ const CartDrawer: React.FC<{
           >
             <div className="p-8 border-b border-white/10 flex justify-between items-center">
               <div>
-                <h2 className="font-['Bebas_Neue'] text-3xl tracking-wide">Your Drop</h2>
-                <p className="font-['JetBrains_Mono'] text-[10px] text-zinc-500 uppercase tracking-widest">{items.length} items in selection</p>
+                <h2 className="font-['Bebas_Neue'] text-3xl tracking-wide">Mon Panier</h2>
+                <p className="font-['JetBrains_Mono'] text-[10px] text-zinc-500 uppercase tracking-widest">{items.length} articles sélectionnés</p>
               </div>
               <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-full transition-colors">
                 <X size={24} />
@@ -399,12 +478,12 @@ const CartDrawer: React.FC<{
               {items.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center opacity-50">
                   <ShoppingBag size={48} className="mb-4 text-zinc-600" />
-                  <p className="font-['JetBrains_Mono'] text-xs uppercase tracking-widest">Selection is empty</p>
+                  <p className="font-['JetBrains_Mono'] text-xs uppercase tracking-widest">Panier vide</p>
                   <button 
                     onClick={onClose}
                     className="mt-6 text-[#39FF14] text-xs font-bold underline underline-offset-4"
                   >
-                    Go back to shop
+                    Retour à la boutique
                   </button>
                 </div>
               ) : (
@@ -422,7 +501,7 @@ const CartDrawer: React.FC<{
                       </div>
                       <div className="flex items-center gap-2 mb-4">
                         <span className="font-['JetBrains_Mono'] text-[10px] px-2 py-0.5 bg-zinc-800 rounded uppercase">Size {item.selectedSize}</span>
-                        <span className="font-['JetBrains_Mono'] text-[10px] text-zinc-500">${item.price} each</span>
+                        <span className="font-['JetBrains_Mono'] text-[10px] text-zinc-500">{item.price} CFA chacun</span>
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="flex items-center gap-3 bg-white/5 rounded-lg border border-white/10 px-2 py-1">
@@ -441,7 +520,7 @@ const CartDrawer: React.FC<{
               <div className="flex justify-between items-end mb-8">
                 <div>
                   <p className="font-['JetBrains_Mono'] text-[10px] text-zinc-500 uppercase tracking-widest mb-1">Estimated Total</p>
-                  <p className="font-['JetBrains_Mono'] text-3xl font-bold text-white">${totalPrice}</p>
+                  <p className="font-['JetBrains_Mono'] text-3xl font-bold text-white">{totalPrice} CFA</p>
                 </div>
                 <div className="text-right">
                    <p className="font-['JetBrains_Mono'] text-[10px] text-[#39FF14] uppercase tracking-widest">No Hidden Fees</p>
@@ -453,10 +532,10 @@ const CartDrawer: React.FC<{
                 onClick={handleWhatsApp}
                 className="w-full py-5 bg-[#39FF14] text-black font-bold uppercase tracking-[0.2em] text-sm rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3 shadow-[0_10px_30px_rgba(57,255,20,0.2)] disabled:grayscale disabled:opacity-50"
               >
-                Send Selection to WhatsApp <ExternalLink size={18} />
+                Envoyer via WhatsApp <ExternalLink size={18} />
               </button>
               <p className="mt-4 text-[10px] text-center text-zinc-500 font-['Inter'] uppercase tracking-widest leading-relaxed">
-                Prices exclude shipping. Stock is verified manually by the vendor.
+                Les prix excluent la livraison. Le stock est vérifié par le vendeur.
               </p>
             </div>
           </motion.div>
@@ -515,8 +594,8 @@ export default function App() {
       <section id="collection" className="py-32 px-6 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
           <div>
-            <h2 className="font-['JetBrains_Mono'] text-[#39FF14] text-xs uppercase tracking-[0.5em] mb-4">Current Drops</h2>
-            <h3 className="font-['Bebas_Neue'] text-6xl md:text-8xl tracking-tight leading-none uppercase">The <span className="text-zinc-800">Archives</span></h3>
+            <h2 className="font-['JetBrains_Mono'] text-[#39FF14] text-xs uppercase tracking-[0.5em] mb-4">Drops Actuels</h2>
+            <h3 className="font-['Bebas_Neue'] text-6xl md:text-8xl tracking-tight leading-none uppercase">Nos <span className="text-zinc-800">Collections</span></h3>
           </div>
           
           <div className="flex gap-2 p-1 bg-white/5 rounded-xl border border-white/10 backdrop-blur-md">
@@ -546,7 +625,7 @@ export default function App() {
           <div className="relative group">
             <div className="aspect-[4/5] bg-black rounded-3xl overflow-hidden border border-white/10">
               <img 
-                src="https://images.unsplash.com/photo-1549197722-71405a44844c?q=80&w=1000&auto=format&fit=crop" 
+                src="https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=1000&auto=format&fit=crop" 
                 className="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all duration-1000"
                 alt="Culture"
               />
@@ -563,7 +642,7 @@ export default function App() {
              <h4 className="font-['JetBrains_Mono'] text-[#39FF14] text-xs uppercase tracking-[0.5em] mb-6">Our DNA</h4>
              <h2 className="font-['Bebas_Neue'] text-5xl md:text-7xl mb-8 leading-tight">Beyond a Store, <br/>A Cultural Bridge.</h2>
              <p className="text-zinc-400 text-lg leading-relaxed mb-10 font-light">
-               THE DROP isn't just about selling shoes. It's about the connection between New York's asphalt and Abidjan's energy. We curate pieces that carry stories, from limited editions to everyday icons.
+               Mr Sneakers n'est pas juste une boutique de chaussures. C'est la connexion entre l'asphalte de New York et l'énergie d'Abidjan. Nous currons des pièces qui portent des histoires, des éditions limitées aux icônes du quotidien.
              </p>
              <div className="grid grid-cols-2 gap-8">
                <div className="p-6 bg-white/5 rounded-2xl border border-white/5">
@@ -585,7 +664,7 @@ export default function App() {
       <footer id="contact" className="py-20 px-6 border-t border-white/10 bg-[#0B0B0E]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-20">
           <div className="max-w-sm">
-            <h2 className="font-['Bebas_Neue'] text-4xl tracking-widest mb-6 text-[#39FF14]">THE DROP</h2>
+            <h2 className="font-['Bebas_Neue'] text-4xl tracking-widest mb-6 text-[#39FF14]">Mr Sneakers</h2>
             <p className="text-zinc-500 font-['Inter'] text-sm uppercase tracking-widest leading-relaxed mb-8">
               Premium Streetwear Showroom. Worldwide shipping. Dedicated to the culture since day one.
             </p>
@@ -601,27 +680,27 @@ export default function App() {
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-20">
             <div>
-              <h5 className="font-['JetBrains_Mono'] text-[#39FF14] text-[10px] uppercase tracking-widest mb-6">Explore</h5>
+              <h5 className="font-['JetBrains_Mono'] text-[#39FF14] text-[10px] uppercase tracking-widest mb-6">Explorer</h5>
               <ul className="space-y-4 font-['Inter'] text-xs text-zinc-500 uppercase tracking-widest">
-                <li><a href="#" className="hover:text-white transition-colors">Lifestyle</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Mode de vie</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Basketball</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Limited Drops</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Drops Limités</a></li>
               </ul>
             </div>
             <div>
               <h5 className="font-['JetBrains_Mono'] text-[#39FF14] text-[10px] uppercase tracking-widest mb-6">Service</h5>
               <ul className="space-y-4 font-['Inter'] text-xs text-zinc-500 uppercase tracking-widest">
-                <li><a href="#" className="hover:text-white transition-colors">Shipping Info</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Authentication</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Infos Livraison</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Authentification</a></li>
                 <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
               </ul>
             </div>
             <div className="col-span-2 md:col-span-1">
-              <h5 className="font-['JetBrains_Mono'] text-[#39FF14] text-[10px] uppercase tracking-widest mb-6">Newsletter</h5>
+              <h5 className="font-['JetBrains_Mono'] text-[#39FF14] text-[10px] uppercase tracking-widest mb-6">Infolettre</h5>
               <div className="flex border-b border-white/20 pb-2">
                 <input 
                   type="email" 
-                  placeholder="Drop your email..." 
+                  placeholder="Entrez votre email..." 
                   className="bg-transparent w-full text-xs font-['Inter'] uppercase tracking-widest outline-none"
                 />
                 <button className="text-white hover:text-[#39FF14] transition-colors"><ChevronRight size={18} /></button>
@@ -631,7 +710,7 @@ export default function App() {
         </div>
         
         <div className="max-w-7xl mx-auto pt-20 mt-20 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 opacity-30">
-          <p className="font-['JetBrains_Mono'] text-[9px] uppercase tracking-widest">© 2024 THE DROP SHOWROOM. ALL RIGHTS RESERVED.</p>
+          <p className="font-['JetBrains_Mono'] text-[9px] uppercase tracking-widest">© 2024 Mr Sneakers SHOWROOM. TOUS DROITS RÉSERVÉS.</p>
           <div className="flex gap-8 font-['JetBrains_Mono'] text-[9px] uppercase tracking-widest">
             <a href="#">Privacy Policy</a>
             <a href="#">Terms of Service</a>
