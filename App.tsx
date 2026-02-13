@@ -236,7 +236,7 @@ const Hero = () => {
                 whileHover={{ scale: 1.02 }}
               >
                 <img
-                  src="/Adobe Express.png"
+                  src="https://postimg.cc/tssbSS4z"
                   alt="Featured Sneaker"
                   className="w-full h-full object-contain filter drop-shadow-[0_25px_40px_rgba(57,255,20,0.2)] md:drop-shadow-[0_40px_60px_rgba(57,255,20,0.25)]"
                 />
@@ -642,7 +642,7 @@ export default function App() {
              <h4 className="font-['JetBrains_Mono'] text-[#39FF14] text-xs uppercase tracking-[0.5em] mb-6">Our DNA</h4>
              <h2 className="font-['Bebas_Neue'] text-5xl md:text-7xl mb-8 leading-tight">Beyond a Store, <br/>A Cultural Bridge.</h2>
              <p className="text-zinc-400 text-lg leading-relaxed mb-10 font-light">
-               Mr Sneakers n'est pas juste une boutique de chaussures. C'est la connexion entre l'asphalte de New York et l'énergie d'Abidjan. Nous currons des pièces qui portent des histoires, des éditions limitées aux icônes du quotidien.
+               Mr Sneakers n'est pas juste une boutique de chaussures. C'est la connexion entre l'asphalte de New York et l'énergie de Cotonou. Nous currons des pièces qui portent des histoires, des éditions limitées aux icônes du quotidien.
              </p>
              <div className="grid grid-cols-2 gap-8">
                <div className="p-6 bg-white/5 rounded-2xl border border-white/5">
